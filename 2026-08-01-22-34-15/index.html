@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0A0D13" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fighing 工作台" />
+  <link rel="apple-touch-icon" href="icons/app-icon-192.png" />
+  <link rel="icon" type="image/png" href="icons/app-icon-512.png" />
+
+  <title>Fighing 工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 左侧抽屉菜单 -->
+  <aside id="sidebar" class="sidebar">
+    <div class="user-card">
+      <div class="avatar">周</div>
+      <div class="user-meta">
+        <div class="user-name">周锦辉</div>
+        <div class="user-tag">Fighing 工作台</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" data-module="schedule">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">每日计划</span>
+      </a>
+      <a class="nav-item" data-module="vocab">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">商务英语单词</span>
+      </a>
+      <a class="nav-item" data-module="sentences">
+        <span class="nav-icon">🎧</span>
+        <span class="nav-label">英语单句学习</span>
+      </a>
+      <a class="nav-item" data-module="videos">
+        <span class="nav-icon">🎬</span>
+        <span class="nav-label">动画 / TED 演讲</span>
+      </a>
+      <a class="nav-item" data-module="finance">
+        <span class="nav-icon">📈</span>
+        <span class="nav-label">财经早盘简报</span>
+      </a>
+      <a class="nav-item" data-module="basketball">
+        <span class="nav-icon">🏀</span>
+        <span class="nav-label">篮球赛事</span>
+      </a>
+      <a class="nav-item" data-module="translator">
+        <span class="nav-icon">🌐</span>
+        <span class="nav-label">翻译助手</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- 抽屉遮罩 -->
+  <div id="sidebar-mask" class="sidebar-mask"></div>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <header class="topbar">
+      <button id="menu-btn" class="icon-btn" title="菜单">☰</button>
+      <h1 id="page-title" class="page-title">每日计划</h1>
+      <div class="topbar-right">
+        <span id="top-date" class="top-date"></span>
+        <button id="sync-btn" class="sync-btn">
+          <span class="sync-emoji">🔄</span> 开启推送
+        </button>
+      </div>
+    </header>
+
+    <section id="content" class="content">
+      <!-- 模块内容由 JS 渲染 -->
+    </section>
+  </main>
+
+  <!-- 通用弹窗 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">标题</h3>
+        <button id="modal-close" class="icon-btn">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
